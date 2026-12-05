@@ -1,54 +1,56 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Semua Produk - BabySuppliesCO</title>
-  <!-- Dibuat dari nol oleh: Putra Reno Hariyanto (NIM 241011400432) -->
   <link href="css/bootstrap.min.css" rel="stylesheet">
   <link href="css/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/fonts.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
+
 <body>
 
-<div id="navbar"></div>
+  <div id="navbar"></div>
 
-<main class="container my-4">
-  <nav aria-label="breadcrumb">
-    <ol class="breadcrumb small">
-      <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
-      <li class="breadcrumb-item active" aria-current="page">Produk</li>
-    </ol>
-  </nav>
+  <main class="container my-4">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Produk</li>
+      </ol>
+    </nav>
 
-  <h1 class="section-title mb-3">Semua Produk</h1>
+    <h1 class="section-title mb-3">Semua Produk</h1>
 
-  <div class="bg-white rounded p-3 mb-3 shadow-sm d-flex flex-wrap justify-content-between align-items-center gap-2">
-    <div id="filterList" class="d-flex flex-wrap gap-2" role="group" aria-label="Filter kategori"></div>
-    <div class="d-flex align-items-center gap-2">
-      <label for="sortSelect" class="small text-nowrap mb-0">Urutkan</label>
-      <select id="sortSelect" class="form-select form-select-sm">
-        <option value="default">Terbaru</option>
-        <option value="murah">Harga terendah</option>
-        <option value="mahal">Harga tertinggi</option>
-      </select>
+    <div class="bg-white rounded p-3 mb-3 shadow-sm d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div id="filterList" class="d-flex flex-wrap gap-2" role="group" aria-label="Filter kategori"></div>
+      <div class="d-flex align-items-center gap-2">
+        <label for="sortSelect" class="small text-nowrap mb-0">Urutkan</label>
+        <select id="sortSelect" class="form-select form-select-sm">
+          <option value="default">Terbaru</option>
+          <option value="murah">Harga terendah</option>
+          <option value="mahal">Harga tertinggi</option>
+        </select>
+      </div>
     </div>
-  </div>
 
-  <p id="resultInfo" class="small text-muted" aria-live="polite"></p>
-  <div id="productList" class="row g-3"></div>
+    <p id="resultInfo" class="small text-muted" aria-live="polite"></p>
+    <div id="productList" class="row g-3"></div>
 
-  <div id="emptyMsg" class="text-center py-5 d-none">
-    <p class="fw-bold mb-1">Produk tidak ditemukan.</p>
-    <p class="text-muted">Coba kata kunci lain atau pilih kategori Semua.</p>
-    <a href="produk.html" class="btn btn-orange">Lihat semua produk</a>
-  </div>
-</main>
+    <div id="emptyMsg" class="text-center py-5 d-none">
+      <p class="fw-bold mb-1">Produk tidak ditemukan.</p>
+      <p class="text-muted">Coba kata kunci lain atau pilih kategori Semua.</p>
+      <a href="produk.html" class="btn btn-orange">Lihat semua produk</a>
+    </div>
+  </main>
 
-<div id="footer"></div>
+  <div id="footer"></div>
 
-<script src="js/bootstrap.bundle.min.js"></script>
-<script src="js/script.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
 </body>
+
 </html>
