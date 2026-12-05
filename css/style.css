@@ -1,0 +1,113 @@
+/*
+  BabySuppliesCO - style.css
+  Dibuat dari nol oleh: Putra Reno Hariyanto (NIM 241011400432)
+  Bootstrap dipakai sebagai dasar; warna dan tampilan diatur di file ini.
+*/
+:root {
+  --orange: #ee4d2d;
+  --orange-soft: #ff7337;
+  --orange-pale: #fff1ec;
+  --white: #ffffff;
+  --page: #f5f5f5;
+  --ink: #222222;
+  --muted: #6b6b6b;
+  --bs-body-font-family: "Nunito", system-ui, sans-serif;
+}
+body { background: var(--page); color: var(--ink); font-family: var(--bs-body-font-family); }
+a { color: var(--orange); }
+a:hover { color: var(--orange-soft); }
+:focus-visible { outline: 3px solid var(--orange-soft); outline-offset: 2px; }
+
+/* Tombol */
+.btn-orange { background: var(--orange); color: var(--white); border: 0; font-weight: 700; }
+.btn-orange:hover, .btn-orange:focus { background: var(--orange-soft); color: var(--white); }
+.btn-outline-orange { border: 1.5px solid var(--orange); color: var(--orange); font-weight: 700; background: var(--white); }
+.btn-outline-orange:hover { background: var(--orange-pale); color: var(--orange); }
+
+/* Navbar */
+.topbar { background: linear-gradient(180deg, var(--orange), var(--orange-soft)); }
+.topbar .brand { color: var(--white); font-weight: 800; font-size: 1.5rem; text-decoration: none; letter-spacing: -.5px; }
+.topbar .brand:hover { color: var(--white); }
+.topbar .nav-link { color: var(--white); font-weight: 600; }
+.topbar .nav-link:hover, .topbar .nav-link.active { color: var(--white); text-decoration: underline; text-underline-offset: 6px; }
+.topbar .navbar-toggler { border-color: rgba(255,255,255,.6); }
+.topbar .navbar-toggler-icon { filter: invert(1); }
+.search-box .form-control { border: 0; border-radius: 4px 0 0 4px; }
+.search-box .btn { border-radius: 0 4px 4px 0; background: var(--orange-pale); color: var(--orange); border: 0; }
+.cart-link { position: relative; color: var(--white); font-size: 1.5rem; line-height: 1; text-decoration: none; }
+.cart-link:hover { color: var(--white); }
+.cart-badge { position: absolute; top: -8px; right: -12px; background: var(--white); color: var(--orange); font-size: .7rem; font-weight: 800; min-width: 20px; height: 20px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+
+/* Hero */
+.hero { background: linear-gradient(120deg, var(--orange) 0%, var(--orange-soft) 100%); color: var(--white); border-radius: 12px; overflow: hidden; }
+.hero h1 { font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.15; }
+.hero .lead { max-width: 34ch; }
+.hero-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; transform: rotate(-3deg); }
+.hero-photos img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 3px solid var(--white); }
+.hero-photos img:nth-child(2) { transform: translateY(14px); }
+
+/* Judul bagian */
+.section-title { font-weight: 800; font-size: 1.25rem; padding-left: .75rem; border-left: 5px solid var(--orange); }
+
+/* Kategori */
+.cat-card { position: relative; display: block; border-radius: 10px; overflow: hidden; background: var(--white); text-decoration: none; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.cat-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform .25s; }
+.cat-card:hover img { transform: scale(1.04); }
+.cat-card span { display: block; padding: .75rem; text-align: center; font-weight: 700; }
+.cat-card:hover span { color: var(--orange); }
+
+/* Video */
+.video-wrap { background: var(--white); border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.video-wrap video { border-radius: 8px; background: #000; }
+
+/* Kartu produk */
+.product-card { background: var(--white); border: 1px solid transparent; border-radius: 6px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.product-card:hover { border-color: var(--orange); box-shadow: 0 2px 8px rgba(238,77,45,.2); }
+.product-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
+.product-card .body { padding: .6rem .7rem .8rem; display: flex; flex-direction: column; flex: 1; }
+.product-card .name { font-size: .92rem; line-height: 1.3; height: 2.6em; overflow: hidden; color: var(--ink); text-decoration: none; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.product-card .price { color: var(--orange); font-weight: 800; font-size: 1.05rem; margin: .4rem 0; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; color: var(--orange); background: var(--orange-pale); padding: .1rem .45rem; border-radius: 3px; margin-bottom: .3rem; align-self: flex-start; }
+.price { color: var(--orange); font-weight: 800; }
+
+/* Detail produk */
+.detail-img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: var(--white); }
+.price-box { background: var(--page); padding: .75rem 1rem; border-radius: 6px; }
+.qty-group { width: 150px; }
+.qty-group input::-webkit-outer-spin-button, .qty-group input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.qty-group input { -moz-appearance: textfield; }
+#detailBox { background: var(--white); border-radius: 12px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+
+/* Spesifikasi dan checkout */
+.spec-table th { width: 42%; background: var(--page); font-weight: 700; font-size: .9rem; }
+.spec-table td { font-size: .9rem; }
+.order-thumb { width: 52px; height: 52px; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.form-control:focus, .form-select:focus { border-color: var(--orange-soft); box-shadow: 0 0 0 .2rem rgba(238,77,45,.2); }
+.form-check-input:checked { background-color: var(--orange); border-color: var(--orange); }
+
+/* Animasi tambah ke keranjang */
+.fly-img { position: fixed; z-index: 3000; object-fit: cover; border-radius: 8px; pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,.3); transition: transform .7s cubic-bezier(.5,-0.2,.8,.6), opacity .7s ease-in; transform-origin: center; }
+.cart-badge.bump { animation: bump .45s ease-out; }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.6); background: var(--orange-soft); color: var(--white); } 100% { transform: scale(1); } }
+
+/* Keranjang */
+.cart-panel { background: var(--white); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.cart-row { display: flex; gap: 1rem; padding: 1rem; border-bottom: 1px solid var(--page); }
+.cart-row:last-child { border-bottom: 0; }
+.cart-row img { width: 96px; height: 96px; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+.cart-row .info { flex: 1; min-width: 0; }
+.cart-summary { position: sticky; top: 90px; }
+
+/* Toast */
+.toast-container { z-index: 2000; }
+.toast.toast-orange { background: var(--white); border-left: 5px solid var(--orange); color: var(--ink); }
+.toast.toast-danger { background: var(--white); border-left: 5px solid #b00020; color: var(--ink); }
+
+/* Footer */
+.site-footer { background: var(--white); border-top: 4px solid var(--orange); color: var(--muted); }
+.site-footer { text-align: center; }
+.site-footer h2 { font-size: 1rem; font-weight: 800; color: var(--ink); }
+.site-footer a { color: var(--muted); text-decoration: none; }
+.site-footer a:hover { color: var(--orange); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

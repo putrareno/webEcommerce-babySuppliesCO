@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BabySuppliesCO - Perlengkapan, Mainan, dan Nutrisi Bayi</title>
+  <!--
+    Dibuat dari nol oleh: Putra Reno Hariyanto (NIM 241011400432)
+    Tanpa WordPress. Menggunakan HTML, CSS, JavaScript, dan Bootstrap 5.
+  -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/fonts.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div id="navbar"></div>
+
+<main class="container my-4">
+
+  <!-- Banner -->
+  <section class="hero p-4 p-md-5 mb-4">
+    <div class="row align-items-center g-4">
+      <div class="col-md-6">
+        <h1>Semua kebutuhan si kecil, dalam satu toko</h1>
+        <p class="lead mb-4">Pakaian, alat makan, mainan, sampai susu dan vitamin. Pilih, masukkan keranjang, lalu checkout.</p>
+        <a href="produk.html" class="btn btn-light btn-lg fw-bold text-danger">Lihat Semua Produk</a>
+      </div>
+      <div class="col-md-6">
+        <div class="hero-photos">
+          <img src="img/pakaian3.jpg" alt="Setelan bayi dan topi rajut" width="600" height="600">
+          <img src="img/mainan1.jpg" alt="Mainan gantung warna-warni" width="600" height="600">
+          <img src="img/tempatMakan2.jpg" alt="Alas makan silikon" width="600" height="600">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kategori -->
+  <section class="mb-5" aria-labelledby="judulKategori">
+    <h2 id="judulKategori" class="section-title mb-3">Kategori</h2>
+    <div id="categoryList" class="row g-3"></div>
+  </section>
+
+  <!-- Video -->
+  <section class="mb-5" aria-labelledby="judulVideo">
+    <h2 id="judulVideo" class="section-title mb-3">Video Promosi</h2>
+    <div class="video-wrap">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="ratio ratio-16x9">
+            <video controls preload="metadata">
+              <source src="video/videoBaby.mp4" type="video/mp4">
+              Browser Anda tidak mendukung pemutaran video.
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produk unggulan -->
+  <section aria-labelledby="judulUnggulan">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 id="judulUnggulan" class="section-title mb-0">Produk Unggulan</h2>
+      <a href="produk.html" class="fw-bold text-decoration-none">Lihat semua</a>
+    </div>
+    <div id="featuredList" class="row g-3"></div>
+  </section>
+
+</main>
+
+<div id="footer"></div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

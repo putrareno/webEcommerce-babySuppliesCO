@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keranjang - BabySuppliesCO</title>
+  <!-- Dibuat dari nol oleh: Putra Reno Hariyanto (NIM 241011400432) -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/fonts.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div id="navbar"></div>
+
+<main class="container my-4" id="cartBox">
+  <h1 class="section-title mb-3">Keranjang Belanja</h1>
+
+  <div id="cartEmpty" class="cart-panel text-center py-5 d-none">
+    <i class="bi bi-cart-x display-3 text-muted"></i>
+    <p class="fw-bold mt-3 mb-1">Keranjangmu masih kosong.</p>
+    <p class="text-muted">Pilih produk dulu, lalu kembali ke sini untuk checkout.</p>
+    <a href="produk.html" class="btn btn-orange">Mulai belanja</a>
+  </div>
+
+  <div id="cartFilled" class="row g-3 d-none">
+    <div class="col-lg-8">
+      <div class="cart-panel">
+        <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+          <span class="fw-bold">Produk di keranjang</span>
+          <button type="button" id="btnClear" class="btn btn-link btn-sm text-danger p-0">Hapus semua</button>
+        </div>
+        <div id="cartRows"></div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="cart-panel cart-summary p-3">
+        <h2 class="h6 fw-bold mb-3">Ringkasan belanja</h2>
+        <div class="d-flex justify-content-between mb-2"><span>Jumlah</span><span id="sumItems"></span></div>
+        <div class="d-flex justify-content-between mb-3 fw-bold"><span>Total harga</span><span id="sumTotal" class="price fs-5"></span></div>
+        <a href="checkout.html" class="btn btn-orange w-100 mb-2">Checkout</a>
+        <a href="produk.html" class="btn btn-outline-orange w-100">Lanjut belanja</a>
+        <p class="small text-muted mt-3 mb-0">Ongkos kirim dihitung di halaman checkout.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
