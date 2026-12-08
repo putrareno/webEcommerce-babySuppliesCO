@@ -113,28 +113,60 @@
     </div>
 
     <!-- Pesanan berhasil -->
-    <div id="successBox" class="cart-panel text-center p-5 d-none" role="status">
-      <i class="bi bi-check-circle-fill display-3 text-success"></i>
-      <h2 class="h3 fw-bold mt-3">Pesanan berhasil dibuat</h2>
-      <p class="text-muted">Terima kasih, <strong id="successName"></strong>. Ini hanya simulasi, tidak ada pembayaran
-        yang diproses.</p>
-      <table class="table spec-table mx-auto text-start" style="max-width:420px">
-        <tbody>
-          <tr>
-            <th scope="row">Nomor pesanan</th>
-            <td id="successNo"></td>
-          </tr>
-          <tr>
-            <th scope="row">Pembayaran</th>
-            <td id="successPay"></td>
-          </tr>
-          <tr>
-            <th scope="row">Total bayar</th>
-            <td id="successTotal" class="price"></td>
-          </tr>
-        </tbody>
-      </table>
-      <a href="index.html" class="btn btn-orange mt-2">Kembali ke beranda</a>
+    <div id="successBox" class="cart-panel p-4 p-md-5 d-none" role="status" tabindex="-1">
+      <div class="text-center mb-4">
+        <i class="bi bi-check-circle-fill display-3 text-success"></i>
+        <h2 class="h3 fw-bold mt-3">Detail Pesanan</h2>
+        <p class="text-muted mb-1">Pesanan berhasil dibuat. Terima kasih, <strong id="successName"></strong>.</p>
+        <p class="small text-muted">Ini hanya simulasi, tidak ada pembayaran yang diproses.</p>
+        <p class="mb-0">Nomor pesanan: <strong id="successNo"></strong></p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <h3 class="h5 fw-bold">Produk yang dipesan</h3>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th scope="col">Produk</th>
+                  <th scope="col" class="text-center">Jumlah</th>
+                  <th scope="col" class="text-end">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="successItems"></tbody>
+            </table>
+          </div>
+          <div class="ms-auto" style="max-width:320px">
+            <div class="d-flex justify-content-between"><span>Subtotal produk</span><span id="successSubtotal"></span></div>
+            <div class="d-flex justify-content-between"><span>Ongkos kirim</span><span id="successShipping"></span></div>
+            <hr>
+            <div class="d-flex justify-content-between fw-bold"><span>Total pembayaran</span><span id="successTotal" class="price"></span></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <h3 class="h5 fw-bold">Informasi pengiriman</h3>
+          <dl class="row mb-0">
+            <dt class="col-sm-4">Penerima</dt>
+            <dd class="col-sm-8" id="successRecipient"></dd>
+            <dt class="col-sm-4">No. HP</dt>
+            <dd class="col-sm-8" id="successPhone"></dd>
+            <dt class="col-sm-4">Email</dt>
+            <dd class="col-sm-8" id="successEmail"></dd>
+            <dt class="col-sm-4">Alamat</dt>
+            <dd class="col-sm-8" id="successAddress"></dd>
+            <dt class="col-sm-4">Kurir</dt>
+            <dd class="col-sm-8" id="successCourier"></dd>
+            <dt class="col-sm-4">Pembayaran</dt>
+            <dd class="col-sm-8" id="successPay"></dd>
+            <dt class="col-sm-4">Catatan</dt>
+            <dd class="col-sm-8" id="successNote"></dd>
+          </dl>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <a href="index.html" class="btn btn-orange">Kembali ke Beranda</a>
+      </div>
     </div>
   </main>
 

@@ -159,6 +159,47 @@ function renderLayout() {
       <div class="d-flex"><div id="toastMsg" class="toast-body"></div>
       <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button></div>
     </div>
+  </div>
+  <div class="modal fade" id="checkoutWarningModal" tabindex="-1" aria-labelledby="checkoutWarningTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <h2 class="modal-title fs-5" id="checkoutWarningTitle">
+            <i class="bi bi-exclamation-circle-fill text-danger me-2"></i>Data belum lengkap
+          </h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2">Mohon lengkapi data diri dan pilihan pengiriman Anda sebelum checkout.</p>
+          <strong id="checkoutWarningDetail" class="text-danger small"></strong>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-orange" data-bs-dismiss="modal">Lengkapi sekarang</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="checkoutSuccessModal" tabindex="-1" aria-labelledby="checkoutSuccessTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center">
+        <div class="modal-body p-4">
+          <i class="bi bi-check-circle-fill text-success display-3"></i>
+          <h2 class="modal-title fs-4 fw-bold mt-3" id="checkoutSuccessTitle">Transaksi berhasil</h2>
+          <p class="text-muted mt-2 mb-3">Pesanan Anda telah berhasil dibuat.</p>
+          <div class="border rounded p-3 mb-3">
+            <div class="small text-muted">Nomor pesanan</div>
+            <strong id="successModalNo"></strong>
+            <hr class="my-2">
+            <div class="small text-muted">Total pembayaran</div>
+            <strong id="successModalTotal" class="text-success"></strong>
+          </div>
+          <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+            <a href="index.html" class="btn btn-outline-orange">Kembali ke Beranda</a>
+            <button type="button" id="showOrderDetails" class="btn btn-orange px-4" data-bs-dismiss="modal">Detail Pesanan</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>`;
   updateBadge();
 }
@@ -350,21 +391,56 @@ function initCheckout() {
     e.preventDefault();
     form.classList.add("was-validated");
     if (!form.checkValidity()) {
-      notify("Data belum lengkap. Periksa kolom yang ditandai merah.", "danger");
-      const bad = form.querySelector(":invalid"); if (bad) bad.focus();
+      const bad = form.querySelector(":invalid");
+      const missingLabels = Array.from(form.querySelectorAll(":invalid")).map(field => {
+        return field.labels?.[0]?.textContent?.trim() || field.id;
+      });
+      document.getElementById("checkoutWarningDetail").textContent =
+        `Kolom yang perlu dilengkapi:\n${missingLabels.join(", ")}`;
+      const modalEl = document.getElementById("checkoutWarningModal");
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
+      modalEl.addEventListener("hidden.bs.modal", () => {
+        if (bad) bad.focus();
+      }, { once: true });
       return;
     }
     const total = sub + Number(shipSel.value);
+    const shipping = Number(shipSel.value);
     const now = new Date();
     const orderNo = "BSCO-" + now.getFullYear() + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0") + "-" + Math.floor(1000 + Math.random() * 9000);
+    const courier = shipSel.options[shipSel.selectedIndex].textContent.split(" - ")[0];
+    const orderItems = ids.map(id => ({ product: findProduct(id), quantity: cart[id] }));
+
     document.getElementById("successNo").textContent = orderNo;
     document.getElementById("successName").textContent = document.getElementById("nama").value.trim();
+    document.getElementById("successRecipient").textContent = document.getElementById("nama").value.trim();
     document.getElementById("successPay").textContent = document.getElementById("bayar").value;
     document.getElementById("successTotal").textContent = rupiah(total);
+    document.getElementById("successModalNo").textContent = orderNo;
+    document.getElementById("successModalTotal").textContent = rupiah(total);
+    document.getElementById("successPhone").textContent = document.getElementById("hp").value.trim();
+    document.getElementById("successEmail").textContent = document.getElementById("email").value.trim();
+    document.getElementById("successAddress").textContent =
+      `${document.getElementById("alamat").value.trim()}, ${document.getElementById("kota").value.trim()}, ${document.getElementById("pos").value.trim()}`;
+    document.getElementById("successCourier").textContent = courier;
+    document.getElementById("successSubtotal").textContent = rupiah(sub);
+    document.getElementById("successShipping").textContent = rupiah(shipping);
+    document.getElementById("successNote").textContent = document.getElementById("catatan").value.trim() || "-";
+    document.getElementById("successItems").innerHTML = orderItems.map(({ product, quantity }) => `
+      <tr>
+        <td>${product.name}</td>
+        <td class="text-center">${quantity}</td>
+        <td class="text-end">${rupiah(product.price * quantity)}</td>
+      </tr>`).join("");
     saveCart({});
     document.getElementById("checkoutArea").classList.add("d-none");
     document.getElementById("successBox").classList.remove("d-none");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const successModal = document.getElementById("checkoutSuccessModal");
+    successModal.addEventListener("hidden.bs.modal", () => {
+      document.getElementById("successBox").scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("successBox").focus({ preventScroll: true });
+    }, { once: true });
+    bootstrap.Modal.getOrCreateInstance(successModal).show();
     notify("Pesanan berhasil dibuat. Terima kasih sudah berbelanja!");
   });
 }
