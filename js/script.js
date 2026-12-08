@@ -151,7 +151,14 @@ function renderLayout() {
       </div>
       <hr>
       <p class="small mb-1">Website ini dibuat untuk tugas kuliah. Produk, harga, dan transaksi bersifat dummy.</p>
-      <p class="small mb-0">Foto: Unsplash. Video: Pexels. &copy; 2026 BabySuppliesCO - Putra Reno Hariyanto (241011400432).</p>
+      <p class="small mb-2">Foto: Unsplash. Video: Pexels. &copy; 2026 BabySuppliesCO.</p>
+      <p class="small fw-bold mb-1">Tim Perancang</p>
+      <div class="row row-cols-1 row-cols-md-2 justify-content-center g-1 small">
+        <div class="col">Putra Reno Hariyanto (241011400432)</div>
+        <div class="col">Dwi Iqbal Ramadhan (241011400461)</div>
+        <div class="col">Muhammad Reza Fitrahul Akbar (241011403050)</div>
+        <div class="col">Ikhsan Dwi Saputra (241011402019)</div>
+      </div>
     </div>
   </footer>
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
