@@ -178,7 +178,7 @@ function renderLayout() {
         </div>
         <div class="modal-body">
           <p class="mb-2">Mohon lengkapi data diri dan pilihan pengiriman Anda sebelum checkout.</p>
-          <strong id="checkoutWarningDetail" class="text-danger small"></strong>
+          <div id="checkoutWarningDetail" class="text-danger small fw-bold"></div>
         </div>
         <div class="modal-footer border-0">
           <button type="button" class="btn btn-orange" data-bs-dismiss="modal">Lengkapi sekarang</button>
@@ -398,12 +398,29 @@ function initCheckout() {
     e.preventDefault();
     form.classList.add("was-validated");
     if (!form.checkValidity()) {
-      const bad = form.querySelector(":invalid");
-      const missingLabels = Array.from(form.querySelectorAll(":invalid")).map(field => {
-        return field.labels?.[0]?.textContent?.trim() || field.id;
-      });
-      document.getElementById("checkoutWarningDetail").textContent =
-        `Kolom yang perlu dilengkapi:\n${missingLabels.join(", ")}`;
+      const invalidFields = Array.from(form.querySelectorAll(":invalid"));
+      const bad = invalidFields[0];
+      const agreeInvalid = invalidFields.some(field => field.id === "setuju");
+      const missingLabels = invalidFields
+        .filter(field => field.id !== "setuju")
+        .map(field => field.labels?.[0]?.textContent?.trim() || field.id);
+
+      const detailEl = document.getElementById("checkoutWarningDetail");
+      detailEl.innerHTML = "";
+
+      if (missingLabels.length > 0) {
+        const fieldsLine = document.createElement("div");
+        fieldsLine.textContent = `Kolom yang perlu dilengkapi: ${missingLabels.join(", ")}`;
+        detailEl.appendChild(fieldsLine);
+      }
+
+      if (agreeInvalid) {
+        const agreeLine = document.createElement("div");
+        if (missingLabels.length > 0) agreeLine.className = "mt-1";
+        agreeLine.textContent = "*checklist jika data Anda sudah benar.";
+        detailEl.appendChild(agreeLine);
+      }
+
       const modalEl = document.getElementById("checkoutWarningModal");
       bootstrap.Modal.getOrCreateInstance(modalEl).show();
       modalEl.addEventListener("hidden.bs.modal", () => {
